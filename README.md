@@ -5,25 +5,20 @@ Mini-CMS est le projet fil rouge de l'Atelier Framework Côté Serveur (Laravel 
 - Auteur : Slimi Maycem
 - Groupe : MDW33
 - Enseignant : Prof. Wael Bouaziz
-- Tags du projet : `lab-01`, `lab-01b`
+- Tags du projet : `lab-01`, `lab-01b`, `lab-02`
 
-## État actuel (tag lab-01b)
+## État actuel (tag lab-02)
 
-Routes disponibles (toutes en `GET`) : `/`, `/bonjour`, `/bonjour-court`, `/bienvenue`, `/version`, `/heure`, `/a-propos`.
+Les pages sont servies par `PageController` et `PostController` via six routes nommées. La mise en page commune utilise le composant `x-layout` et Tailwind CSS. Les articles proviennent encore d'un tableau PHP provisoire.
 
-Vues : `bienvenue`, `heure`, `a-propos`.
-
-## Routes disponibles
-
-| Méthode | URI | Réponse |
-|---|---|---|
-| GET | `/` | Page d'accueil Laravel |
-| GET | `/bonjour` | Message de bienvenue avec le groupe |
-| GET | `/bonjour-court` | Message de bienvenue avec une fonction fléchée |
-| GET | `/bienvenue` | Vue `bienvenue` avec l'étudiant, le groupe et le cours |
-| GET | `/version` | Versions de Laravel et de PHP |
-| GET | `/heure` | Vue `heure` avec l'heure et la date de Tunis |
-| GET | `/a-propos` | Vue `a-propos` avec l'auteur et le groupe |
+| Méthode | URI | Nom | Action |
+|---|---|---|---|
+| GET | `/` | `home` | `PageController@home` |
+| GET | `/a-propos` | `about` | `PageController@about` |
+| GET | `/heure` | `time` | `PageController@time` |
+| GET | `/posts` | `posts.index` | `PostController@index` |
+| GET | `/posts/archive/{year}` | `posts.archive` | `PostController@archive` |
+| GET | `/posts/{slug}` | `posts.show` | `PostController@show` |
 
 ## Prérequis
 
@@ -64,10 +59,20 @@ L'application est disponible sur http://localhost:8000.
 
 ## Captures d'écran
 
-![Accueil](screenshots/s01-accueil.png)
+### Session 01
 
-![Page bienvenue](screenshots/s01-bienvenue.png)
+![Accueil](screenshots/s01-accueil.png)
 
 ![Liste des routes](screenshots/s01-route-list.png)
 
+### Session 02
+
 ![Page a-propos](screenshots/s02-a-propos.png)
+
+### Session 03
+
+![Accueil avec Tailwind](screenshots/s03-accueil.png)
+
+![Liste des articles](screenshots/s03-articles.png)
+
+![Détail d'un article](screenshots/s03-article.png)
