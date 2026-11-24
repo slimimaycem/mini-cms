@@ -5,14 +5,15 @@ Mini-CMS est le projet fil rouge de l'Atelier Framework Côté Serveur (Laravel 
 - Auteur : Slimi Maycem
 - Groupe : MDW33
 - Enseignant : Prof. Wael Bouaziz
-- Tags du projet : `lab-01`, `lab-01b`, `lab-02`, `lab-02b`, `lab-03`, `lab-03b`, `lab-04`, `lab-04b`
+- Tags du projet : `lab-01`, `lab-01b`, `lab-02`, `lab-02b`, `lab-03`, `lab-03b`, `lab-04`, `lab-04b`, `lab-05`
 
-## État actuel (tag lab-04b)
+## État actuel (tag lab-05)
 
-- Formulaires d'article : catégorie (liste déroulante) et tags (cases à cocher, synchronisés avec `sync()`).
-- Pages publiques par catégorie et par tag, liées par slug (`{category:slug}`, `{tag:slug}`).
-- Accueil : catégories et tags populaires comptés avec `withCount`, articles publiés seulement.
-- Tests Pest : `PostPagesTest`, `PostWriteTest`, `PostRelationsTest` et `PostTaxonomyTest`.
+- Validation des articles dans `StorePostRequest` et `UpdatePostRequest` (`$request->validated()`) : plus aucune règle dans le contrôleur.
+- Messages flash après création, modification, suppression et publication, affichés par le layout avec `x-alert`.
+- Middleware `EnsureSiteIsWritable` (alias `writable`) : avec `SITE_READ_ONLY=true` dans `.env`, les requêtes d'écriture reçoivent une erreur 503.
+- Page « Article introuvable » (404) pour un article inexistant, rendue depuis `withExceptions` dans `bootstrap/app.php` ; les autres 404 gardent la page standard.
+- Tests Pest : `PostPagesTest`, `PostWriteTest`, `PostRelationsTest`, `PostTaxonomyTest` et `PostFeedbackTest`.
 
 ## Données de démonstration
 
@@ -121,3 +122,9 @@ L'application est disponible sur http://localhost:8000.
 ![Formulaire de modification avec la catégorie et les tags](screenshots/s08-formulaire-relations.png)
 
 ![Page des articles d'une catégorie](screenshots/s08-page-categorie.png)
+
+### Session 09
+
+![Page d'un article avec le message flash « Article créé. »](screenshots/s09-message-flash.png)
+
+![Page Article introuvable pour un identifiant inexistant](screenshots/s09-article-introuvable.png)
