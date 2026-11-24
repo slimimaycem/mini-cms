@@ -5,11 +5,20 @@ Mini-CMS est le projet fil rouge de l'Atelier Framework Côté Serveur (Laravel 
 - Auteur : Slimi Maycem
 - Groupe : MDW33
 - Enseignant : Prof. Wael Bouaziz
-- Tags du projet : `lab-01`, `lab-01b`, `lab-02`, `lab-02b`, `lab-03`, `lab-03b`
+- Tags du projet : `lab-01`, `lab-01b`, `lab-02`, `lab-02b`, `lab-03`, `lab-03b`, `lab-04`
 
-## État actuel (tag lab-03b)
+## État actuel (tag lab-04)
 
-Les articles sont enregistrés dans une base SQLite et lus avec Eloquent. Le modèle `Post` possède une migration, des casts, un `$fillable` et le scope `published`. Le cycle complet CRUD est implémenté avec validation, extraits et bascule de publication. La suite de tests Pest couvre les pages et les écritures.
+- Modèles `Category` et `Tag` reliés à `Post` : un article a une catégorie et un auteur (1:N) et plusieurs tags (N:N, table pivot `post_tag`).
+- Fabriques `PostFactory` (état `published()`), `CategoryFactory`, `TagFactory` et seeders pour un jeu de données réaliste.
+- Chargement anticipé avec `with()` ; `Model::preventLazyLoading()` signale tout problème N+1 hors production.
+- Tests Pest : `PostPagesTest`, `PostWriteTest` et `PostRelationsTest`.
+
+## Données de démonstration
+
+Après un clone, reconstruire la base avec `php artisan migrate:fresh --seed`. Attention : cette commande vide la base avant de la remplir.
+
+## Routes disponibles
 
 | Méthode | URI | Nom | Action |
 |---|---|---|---|
@@ -98,3 +107,9 @@ L'application est disponible sur http://localhost:8000.
 ![Modification d'un article](screenshots/s06-modification.png)
 
 ![Confirmation de suppression](screenshots/s06-suppression.png)
+
+### Session 07
+
+![Liste des articles avec leur catégorie, leur auteur et leurs tags](screenshots/s07-liste-relations.png)
+
+![Page d'un article avec ses tags et les articles de la même catégorie](screenshots/s07-detail-tags.png)
