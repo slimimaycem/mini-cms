@@ -5,11 +5,11 @@ Mini-CMS est le projet fil rouge de l'Atelier Framework Côté Serveur (Laravel 
 - Auteur : Slimi Maycem
 - Groupe : MDW33
 - Enseignant : Prof. Wael Bouaziz
-- Tags du projet : `lab-01`, `lab-01b`, `lab-02`, `lab-02b`
+- Tags du projet : `lab-01`, `lab-01b`, `lab-02`, `lab-02b`, `lab-03`
 
-## État actuel (tag lab-02b)
+## État actuel (tag lab-03)
 
-Les pages sont servies par `PageController` et `PostController` via six routes nommées. La mise en page commune utilise le composant `x-layout` et Tailwind CSS. Les composants `x-navbar`, `x-nav-link`, `x-post-card`, `x-alert` et `x-page-header` structurent les pages ; le lien actif est détecté avec `request()->routeIs()`. Les articles proviennent encore d'un tableau PHP provisoire.
+Les articles sont enregistrés dans une base SQLite et lus avec Eloquent. Le modèle `Post` possède une migration, des casts et un `$fillable`. Le formulaire de création est validé côté serveur et la suite de tests Pest couvre les pages principales.
 
 | Méthode | URI | Nom | Action |
 |---|---|---|---|
@@ -17,8 +17,10 @@ Les pages sont servies par `PageController` et `PostController` via six routes n
 | GET | `/a-propos` | `about` | `PageController@about` |
 | GET | `/heure` | `time` | `PageController@time` |
 | GET | `/posts` | `posts.index` | `PostController@index` |
+| POST | `/posts` | `posts.store` | `PostController@store` |
 | GET | `/posts/archive/{year}` | `posts.archive` | `PostController@archive` |
-| GET | `/posts/{slug}` | `posts.show` | `PostController@show` |
+| GET | `/posts/create` | `posts.create` | `PostController@create` |
+| GET | `/posts/{post}` | `posts.show` | `PostController@show` |
 
 ## Prérequis
 
@@ -80,3 +82,9 @@ L'application est disponible sur http://localhost:8000.
 ### Session 04
 
 ![Liste des articles avec composants](screenshots/s04-articles.png)
+
+### Session 05
+
+![Articles avec pagination](screenshots/s05-articles.png)
+
+![Formulaire avec erreurs](screenshots/s05-formulaire.png)
