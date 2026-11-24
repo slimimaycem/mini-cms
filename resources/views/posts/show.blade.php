@@ -1,18 +1,21 @@
 <x-layout>
-    <x-slot:title>{{ $post['title'] }} - Mini-CMS</x-slot:title>
+    <x-slot:title>{{ $post->title }} - Mini-CMS</x-slot:title>
 
     <article class="max-w-2xl">
         <p class="mb-6">
             <a href="{{ route('posts.index') }}" class="text-red-600 underline">Retour aux articles</a>
         </p>
 
-        <h1 class="text-3xl font-bold">{{ $post['title'] }}</h1>
-        <p class="mt-2 text-sm text-gray-500">{{ $post['author'] }} - {{ $post['date'] }}</p>
+        <h1 class="text-3xl font-bold">{{ $post->title }}</h1>
 
-        <div class="mt-6 space-y-4 text-gray-700">
-            @foreach ($post['body'] as $paragraph)
-                <p>{{ $paragraph }}</p>
-            @endforeach
-        </div>
+        <p class="mt-2 text-sm text-gray-500">
+            @if ($post->published_at)
+                Publié le {{ $post->published_at->format('d/m/Y') }}
+            @else
+                Brouillon
+            @endif
+        </p>
+
+        <div class="mt-6 whitespace-pre-line text-gray-700">{{ $post->body }}</div>
     </article>
 </x-layout>

@@ -11,8 +11,8 @@
             Mini-CMS accompagne toutes les séances de l'Atelier Framework Côté Serveur.
         </x-alert>
 
-        <x-alert type="warning" title="Données provisoires">
-            Les articles sont encore stockés dans un tableau PHP avant le passage à la base de données.
+        <x-alert type="success" title="Données en base">
+            Les articles sont désormais lus depuis la base SQLite avec Eloquent.
         </x-alert>
     </div>
 </x-layout>
