@@ -1,0 +1,32 @@
+<x-layout>
+    <x-slot:title>Nouvelle catégorie - Mini-CMS</x-slot:title>
+
+    <x-page-header title="Nouvelle catégorie" />
+
+    @if ($errors->any())
+        <x-alert type="error" title="Le formulaire contient des erreurs" class="mb-6 max-w-2xl">
+            Corrigez les champs signalés, puis envoyez à nouveau.
+        </x-alert>
+    @endif
+
+    <form method="POST" action="{{ route('admin.categories.store') }}" class="max-w-2xl space-y-5">
+        @csrf
+
+        <div>
+            <label for="name" class="block text-sm font-medium text-gray-700">Nom</label>
+            <input type="text" id="name" name="name" value="{{ old('name') }}" class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2">
+            @error('name')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
+        </div>
+
+        <div>
+            <label for="slug" class="block text-sm font-medium text-gray-700">Slug</label>
+            <input type="text" id="slug" name="slug" value="{{ old('slug') }}" class="mt-1 w-full rounded-md border border-gray-300 px-3 py-2">
+            @error('slug')<p class="mt-1 text-sm text-red-600">{{ $message }}</p>@enderror
+        </div>
+
+        <div class="flex gap-3">
+            <button type="submit" class="rounded-md bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">Créer</button>
+            <a href="{{ route('admin.categories.index') }}" class="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100">Annuler</a>
+        </div>
+    </form>
+</x-layout>
