@@ -8,6 +8,10 @@
 
         <h1 class="text-3xl font-bold">{{ $post->title }}</h1>
 
+        @if ($post->excerpt)
+            <p class="text-lg text-gray-600 mb-6">{{ $post->excerpt }}</p>
+        @endif
+
         <p class="mt-2 text-sm text-gray-500">
             @if ($post->published_at)
                 Publié le {{ $post->published_at->format('d/m/Y') }}
