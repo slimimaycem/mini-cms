@@ -6,12 +6,12 @@ use Illuminate\View\View;
 
 class PageController extends Controller
 {
-    public function home()
+    public function home(): View
     {
         return view('home');
     }
 
-    public function about()
+    public function about(): View
     {
         return view('a-propos', [
             'auteur' => 'Slimi Maycem',
