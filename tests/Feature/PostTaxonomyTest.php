@@ -88,3 +88,36 @@ it('counts the published posts of each category on the home page', function () {
         ->assertOk()
         ->assertSee('Tutoriels (2)');
 });
+
+it('lists the published posts of a tag by its slug', function () {
+    $tag = Tag::factory()->create(['name' => 'Astuce', 'slug' => 'astuce']);
+    $inTag = Post::factory()->published()->create(['title' => 'Dans le tag']);
+    $draft = Post::factory()->create(['title' => 'Brouillon du tag']);
+    $outside = Post::factory()->published()->create(['title' => 'Hors tag']);
+
+    $inTag->tags()->attach($tag);
+    $draft->tags()->attach($tag);
+
+    $this->get('/posts/tag/astuce')
+        ->assertOk()
+        ->assertSee('Dans le tag')
+        ->assertDontSee('Brouillon du tag')
+        ->assertDontSee('Hors tag');
+});
+
+it('returns 404 for an unknown tag slug', function () {
+    $this->get('/posts/tag/inconnu')->assertNotFound();
+});
+
+it('shows only tags with published posts on the home page', function () {
+    $visible = Tag::factory()->create(['name' => 'Visible']);
+    $hidden = Tag::factory()->create(['name' => 'Cache']);
+
+    Post::factory(2)->published()->create()->each(fn (Post $post) => $post->tags()->attach($visible));
+    Post::factory()->create()->tags()->attach($hidden);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('Visible (2)')
+        ->assertDontSee('Cache');
+});
