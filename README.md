@@ -1,58 +1,73 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Mini-CMS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Mini-CMS est le projet fil rouge de l'Atelier Framework Côté Serveur (Laravel 13, PHP 8.3+) de l'ISET Sidi Bouzid, 3e année MDW.
 
-## About Laravel
+- Auteur : Slimi Maycem
+- Groupe : MDW33
+- Enseignant : Prof. Wael Bouaziz
+- Tags du projet : `lab-01`, `lab-01b`
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## État actuel (tag lab-01b)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Routes disponibles (toutes en `GET`) : `/`, `/bonjour`, `/bonjour-court`, `/bienvenue`, `/version`, `/heure`, `/a-propos`.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Vues : `bienvenue`, `heure`, `a-propos`.
 
-## Learning Laravel
+## Routes disponibles
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Méthode | URI | Réponse |
+|---|---|---|
+| GET | `/` | Page d'accueil Laravel |
+| GET | `/bonjour` | Message de bienvenue avec le groupe |
+| GET | `/bonjour-court` | Message de bienvenue avec une fonction fléchée |
+| GET | `/bienvenue` | Vue `bienvenue` avec l'étudiant, le groupe et le cours |
+| GET | `/version` | Versions de Laravel et de PHP |
+| GET | `/heure` | Vue `heure` avec l'heure et la date de Tunis |
+| GET | `/a-propos` | Vue `a-propos` avec l'auteur et le groupe |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Prérequis
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- PHP 8.3 ou supérieur avec les extensions `curl`, `fileinfo`, `intl`, `mbstring`, `openssl`, `pdo_sqlite`, `sqlite3`, `zip`
+- Composer 2.x
+- Node.js LTS et npm (pour Vite et Tailwind)
+- Git
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Installation (Bash)
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/slimimaycem/mini-cms.git
+cd mini-cms
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate
+composer run dev
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Installation (PowerShell)
 
-## Contributing
+```powershell
+git clone https://github.com/slimimaycem/mini-cms.git
+cd mini-cms
+composer install
+npm install
+copy .env.example .env
+php artisan key:generate
+New-Item database\database.sqlite -ItemType File
+php artisan migrate
+composer run dev
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+L'application est disponible sur http://localhost:8000.
 
-## Code of Conduct
+## Captures d'écran
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+![Accueil](screenshots/s01-accueil.png)
 
-## Security Vulnerabilities
+![Page bienvenue](screenshots/s01-bienvenue.png)
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+![Liste des routes](screenshots/s01-route-list.png)
 
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+![Page a-propos](screenshots/s02-a-propos.png)
