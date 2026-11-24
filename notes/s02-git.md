@@ -21,3 +21,11 @@ Une branche est un pointeur mobile : il avance automatiquement à chaque nouveau
 ## 5. Git Credential Manager
 
 Git Credential Manager (GCM) stocke le jeton d'authentification GitHub dans le Gestionnaire d'identification Windows et le fournit à Git lors des opérations HTTPS. Sur un poste partagé, il faut supprimer cette entrée avec `cmdkey /delete:git:https://github.com` avant de quitter la machine.
+
+## 6. Historique depuis lab-01
+
+Nombre de commits depuis lab-01 : 7 (`git log --oneline lab-01..HEAD`, y compris ce commit de notes).
+
+Fichiers modifiés depuis lab-01 : 7 (`git diff --stat lab-01 HEAD`) — `README.md`, `composer.json`, `composer.lock`, `notes/s02-git.md`, `resources/views/a-propos.blade.php`, `routes/web.php` et `screenshots/s02-a-propos.png`.
+
+Ce que `git tag -n` affiche pour lab-01 : `lab-01          lab-01`. Le tag et son commit d'origine sont conservés tels quels ; la nouvelle identité (`Slimi Maycem <slimimaycem123@gmail.com>`) s'applique uniquement aux commits créés à partir de la session 02, conformément au choix de préserver `lab-01`.
