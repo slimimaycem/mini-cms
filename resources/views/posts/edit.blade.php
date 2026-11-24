@@ -1,7 +1,7 @@
 <x-layout>
-    <x-slot:title>Modifier l'article - Mini-CMS</x-slot:title>
+    <x-slot:title>Modifier {{ $post->title }} - Mini-CMS</x-slot:title>
 
-    <x-page-header title="Modifier l'article" />
+    <x-page-header title="Modifier l'article" :subtitle="$post->title" />
 
     @if ($errors->any())
         <x-alert type="error" title="Le formulaire contient des erreurs" class="mb-6 max-w-2xl">
@@ -9,5 +9,5 @@
         </x-alert>
     @endif
 
-    <x-post-form :post="$post" />
+    <x-post-form :post="$post" :categories="$categories" />
 </x-layout>
