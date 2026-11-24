@@ -7,14 +7,14 @@ Route::get('/', function () {
 });
 
 Route::get('/bonjour', function () {
-    return 'Bonjour MDW3 ! Voici ma première route Laravel 13.';
+    return 'Bonjour MDW33 ! Voici ma première route Laravel 13.';
 });
 
 Route::get('/bonjour-court', fn () => 'Même résultat, écrit avec une fonction fléchée.');
 
 Route::get('/bienvenue', function () {
     return view('bienvenue', [
-        'etudiant' => 'Prenom Nom',
+        'etudiant' => 'Slimi Maycem',
         'groupe' => 'MDW33',
         'cours' => 'Atelier Framework Côté Serveur',
     ]);
