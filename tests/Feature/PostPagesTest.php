@@ -49,3 +49,25 @@ it('shows the create form', function () {
         ->assertOk()
         ->assertSee('Nouvel article');
 });
+
+it('shows only published posts on the home page', function () {
+    Post::create([
+        'title' => 'Article public',
+        'slug' => 'article-public',
+        'body' => 'Contenu de l’article public.',
+        'is_published' => true,
+        'published_at' => now(),
+    ]);
+
+    Post::create([
+        'title' => 'Article prive',
+        'slug' => 'article-prive',
+        'body' => 'Contenu de l’article prive.',
+        'is_published' => false,
+    ]);
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('Article public')
+        ->assertDontSee('Article prive');
+});
