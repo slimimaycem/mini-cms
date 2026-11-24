@@ -5,11 +5,11 @@ Mini-CMS est le projet fil rouge de l'Atelier Framework Côté Serveur (Laravel 
 - Auteur : Slimi Maycem
 - Groupe : MDW33
 - Enseignant : Prof. Wael Bouaziz
-- Tags du projet : `lab-01`, `lab-01b`, `lab-02`, `lab-02b`, `lab-03`
+- Tags du projet : `lab-01`, `lab-01b`, `lab-02`, `lab-02b`, `lab-03`, `lab-03b`
 
-## État actuel (tag lab-03)
+## État actuel (tag lab-03b)
 
-Les articles sont enregistrés dans une base SQLite et lus avec Eloquent. Le modèle `Post` possède une migration, des casts et un `$fillable`. Le formulaire de création est validé côté serveur et la suite de tests Pest couvre les pages principales.
+Les articles sont enregistrés dans une base SQLite et lus avec Eloquent. Le modèle `Post` possède une migration, des casts, un `$fillable` et le scope `published`. Le cycle complet CRUD est implémenté avec validation, extraits et bascule de publication. La suite de tests Pest couvre les pages et les écritures.
 
 | Méthode | URI | Nom | Action |
 |---|---|---|---|
@@ -21,6 +21,10 @@ Les articles sont enregistrés dans une base SQLite et lus avec Eloquent. Le mod
 | GET | `/posts/archive/{year}` | `posts.archive` | `PostController@archive` |
 | GET | `/posts/create` | `posts.create` | `PostController@create` |
 | GET | `/posts/{post}` | `posts.show` | `PostController@show` |
+| GET | `/posts/{post}/edit` | `posts.edit` | `PostController@edit` |
+| PUT/PATCH | `/posts/{post}` | `posts.update` | `PostController@update` |
+| DELETE | `/posts/{post}` | `posts.destroy` | `PostController@destroy` |
+| PATCH | `/posts/{post}/publication` | `posts.publication` | `PostController@togglePublication` |
 
 ## Prérequis
 
@@ -88,3 +92,9 @@ L'application est disponible sur http://localhost:8000.
 ![Articles avec pagination](screenshots/s05-articles.png)
 
 ![Formulaire avec erreurs](screenshots/s05-formulaire.png)
+
+### Session 06
+
+![Modification d'un article](screenshots/s06-modification.png)
+
+![Confirmation de suppression](screenshots/s06-suppression.png)
