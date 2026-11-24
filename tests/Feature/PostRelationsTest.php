@@ -60,3 +60,39 @@ it('removes the pivot rows when a post is deleted', function () {
     $this->assertDatabaseMissing('post_tag', ['post_id' => $post->id]);
     $this->assertDatabaseHas('tags', ['id' => $tag->id]);
 });
+
+it('shows the three latest published posts of the same category', function () {
+    $category = Category::factory()->create();
+    $post = Post::factory()->published()->create([
+        'title' => 'Article principal',
+        'category_id' => $category->id,
+        'published_at' => now(),
+    ]);
+
+    foreach ([4, 3, 2, 1] as $days) {
+        Post::factory()->published()->create([
+            'title' => 'Voisin '.$days,
+            'category_id' => $category->id,
+            'published_at' => now()->subDays($days),
+        ]);
+    }
+
+    Post::factory()->published()->create([
+        'title' => 'Brouillon cache',
+        'is_published' => false,
+        'published_at' => null,
+        'category_id' => $category->id,
+    ]);
+
+    Post::factory()->published()->create(['title' => 'Hors categorie']);
+
+    $this->get(route('posts.show', $post))
+        ->assertOk()
+        ->assertSee('Dans la même catégorie')
+        ->assertSee('Voisin 1')
+        ->assertSee('Voisin 2')
+        ->assertSee('Voisin 3')
+        ->assertDontSee('Voisin 4')
+        ->assertDontSee('Brouillon cache')
+        ->assertDontSee('Hors categorie');
+});

@@ -56,4 +56,16 @@
             </details>
         </div>
     </article>
+
+    @if ($related->isNotEmpty())
+        <section class="mt-10 max-w-2xl">
+            <h2 class="mb-4 text-xl font-bold">Dans la même catégorie</h2>
+
+            <div class="grid gap-4">
+                @foreach ($related as $relatedPost)
+                    <x-post-card :post="$relatedPost" />
+                @endforeach
+            </div>
+        </section>
+    @endif
 </x-layout>
