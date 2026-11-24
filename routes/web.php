@@ -12,6 +12,8 @@ Route::get('/posts/archive/{year}', [PostController::class, 'archive'])
     ->whereNumber('year')
     ->name('posts.archive');
 
+Route::patch('/posts/{post}/publication', [PostController::class, 'togglePublication'])->name('posts.publication');
+
 Route::resource('posts', PostController::class);
 
 Route::get('/heure', [PageController::class, 'time'])->name('time');
