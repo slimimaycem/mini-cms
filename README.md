@@ -5,11 +5,11 @@ Mini-CMS est le projet fil rouge de l'Atelier Framework Côté Serveur (Laravel 
 - Auteur : Slimi Maycem
 - Groupe : MDW33
 - Enseignant : Prof. Wael Bouaziz
-- Tags du projet : `lab-01`, `lab-01b`, `lab-02`
+- Tags du projet : `lab-01`, `lab-01b`, `lab-02`, `lab-02b`
 
-## État actuel (tag lab-02)
+## État actuel (tag lab-02b)
 
-Les pages sont servies par `PageController` et `PostController` via six routes nommées. La mise en page commune utilise le composant `x-layout` et Tailwind CSS. Les articles proviennent encore d'un tableau PHP provisoire.
+Les pages sont servies par `PageController` et `PostController` via six routes nommées. La mise en page commune utilise le composant `x-layout` et Tailwind CSS. Les composants `x-navbar`, `x-nav-link`, `x-post-card`, `x-alert` et `x-page-header` structurent les pages ; le lien actif est détecté avec `request()->routeIs()`. Les articles proviennent encore d'un tableau PHP provisoire.
 
 | Méthode | URI | Nom | Action |
 |---|---|---|---|
@@ -76,3 +76,7 @@ L'application est disponible sur http://localhost:8000.
 ![Liste des articles](screenshots/s03-articles.png)
 
 ![Détail d'un article](screenshots/s03-article.png)
+
+### Session 04
+
+![Liste des articles avec composants](screenshots/s04-articles.png)
